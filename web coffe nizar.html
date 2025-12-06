@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizar Luxe Caffe</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f4e1d2, #d4a574);
+            color: #333;
+            text-align: center;
+        }
+        header {
+            background-color: #8b4513;
+            color: white;
+            padding: 20px;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .login-form, .menu {
+            display: none;
+        }
+        .login-form.show, .menu.show {
+            display: block;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #8b4513;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #a0522d;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .menu-item img {
+            width: 100px;
+            height: 100px;
+            border-radius: 5px;
+        }
+        .order-summary {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e8f5e8;
+            border-radius: 5px;
+        }
+        footer {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #8b4513;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>Nizar Luxe Caffe</header>
+    <div class="container">
+        <div id="login" class="login-form show">
+            <h2>Login Kasir/Admin</h2>
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button onclick="login()">Login</button>
+            <p id="error" style="color: red; display: none;">Username atau password salah!</p>
+        </div>
+        <div id="menu" class="menu">
+            <h2>Menu Kopi Trendy</h2>
+            <div class="menu-item">
+                <div>
+                    <h3>Cold Brew Latte</h3>
+                    <p>Kopi dingin yang diseduh lambat, creamy dan segar. Rp 35,000</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=100&h=100&fit=crop" alt="Cold Brew Latte">
+                <div>
+                    <input type="number" id="qty1" min="1" value="50" onchange="updateTotal()">
+                </div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <h3>Nitro Cold Brew</h3>
+                    <p>Kopi dingin dengan nitrogen, tekstur seperti bir. Rp 40,000</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=100&h=100&fit=crop" alt="Nitro Cold Brew">
+                <div>
+                    <input type="number" id="qty2" min="1" value="50" onchange="updateTotal()">
+                </div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <h3>Matcha Latte</h3>
+                    <p>Latte hijau dengan matcha premium, sehat dan trendy. Rp 38,000</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=100&h=100&fit=crop" alt="Matcha Latte">
+                <div>
+                    <input type="number" id="qty3" min="1" value="40" onchange="updateTotal()">
+                </div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <h3>Espresso Martini</h3>
+                    <p>Kopi dengan vodka dan sirup, minuman trend malam. Rp 50,000</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=100&h=100&fit=crop" alt="Espresso Martini">
+                <div>
+                    <input type="number" id="qty4" min="1" value="0" onchange="updateTotal()">
+                </div>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <h3>Flat White</h3>
+                    <p>Espresso dengan susu steamed, gaya Australia. Rp 32,000</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=100&h=100&fit=crop" alt="Flat White">
+                <div>
+                    <input type="number" id="qty5" min="0" value="0" onchange="updateTotal()">
+                </div>
+            </div>
+            <div class="order-summary">
+                <h3>Ringkasan Pesanan</h3>
+                <p>Total: Rp <span id="total">0</span></p>
+                <button onclick="pay()">Bayar</button>
+            </div>
+        </div>
+    </div>
+    <footer>&copy; 2025 Nizar Luxe Caffe. Semua hak dilindungi.</footer>
+
+    <script>
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username === 'kasir' && password === '02022008') {
+                document.getElementById('login').classList.remove('show');
+                document.getElementById('menu').classList.add('show');
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        function updateTotal() {
+            const prices = [35000, 40000, 38000, 50000, 32000];
+            let total = 0;
+            for (let i = 1; i <= 5; i++) {
+                const qty = parseInt(document.getElementById('qty' + i).value) || 0;
+                total += qty * prices[i-1];
+            }
+            document.getElementById('total').textContent = total.toLocaleString();
+        }
+
+        function pay() {
+            const total = document.getElementById('total').textContent;
+            if (total === '0') {
+                alert('Pilih item terlebih dahulu!');
+            } else {
+                alert(`Pembayaran berhasil! Total: Rp ${total}. Terima kasih telah memesan di Nizar Luxe Caffe.`);
+                // Reset quantities
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById('qty' + i).value = 0;
+                }
+                updateTotal();
+            }
+        }
+    </script>
+</body>
+</html>
